@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Port Monitor</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Port Monitor</h1>
+      <p id="sub" class="sub">Looking at your ports…</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="stopIdle" class="btn btn-danger" hidden></button>
+    <button id="settingsBtn" class="btn btn-ghost" aria-expanded="false" aria-controls="settings">Settings</button>
+    <button id="quitBtn" class="btn btn-ghost">Quit</button>
+  </div>
+</header>
+
+<section id="settings" class="settings" hidden>
+  <label class="check">
+    <input type="checkbox" id="bgToggle">
+    <span><b>Keep watching after I close this window</b>
+      <small>Needed for "last used" to mean something. It uses next to nothing.</small></span>
+  </label>
+  <label class="check">
+    <input type="checkbox" id="autoToggle">
+    <span><b>Start with Windows</b>
+      <small>Starts watching quietly when you sign in, without opening this window.</small></span>
+  </label>
+</section>
+
+<div id="offline" class="offline" hidden>Port Monitor isn't running any more. Start it again from the Start menu.</div>
+
+<section class="tiles" id="tiles" aria-label="Summary"></section>
+
+<nav class="filters" aria-label="Filter">
+  <div class="seg" role="group" aria-label="Show">
+    <button type="button" data-f="all">All</button>
+    <button type="button" data-f="dev">Projects</button>
+    <button type="button" data-f="app">Apps</button>
+    <button type="button" data-f="windows">Windows</button>
+  </div>
+  <input id="q" type="search" placeholder="Filter by port, name or folder" aria-label="Filter by port, name or folder" autocomplete="off">
+</nav>
+
+<main id="list"></main>
+
+<footer class="foot">
+  <p class="legend">
+    <span class="port">8000</span> this PC only
+    <span class="port exp-network">8000</span> open to your network
+    <span class="port exp-tailnet">8000</span> your Tailscale network
+  </p>
+  <p id="foot"></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody" class="dlg-body"></div>
+    <div class="dlg-actions">
+      <button type="button" id="dlgCancel" class="btn btn-ghost">Cancel</button>
+      <button type="button" id="dlgOk" class="btn btn-danger"></button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
